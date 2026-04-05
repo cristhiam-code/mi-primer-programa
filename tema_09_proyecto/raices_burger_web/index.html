@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raíces Burger - Menú Digital</title>
+    <!-- Fuente moderna e impactante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="overlay"></div>
+        <div class="header-content">
+            <img src="assets/LOGO.jpeg" alt="Logo Raíces Burger" style="height: 180px; width: auto; max-width: 90%; object-fit: contain; margin-bottom: 1rem; filter: drop-shadow(0 4px 15px rgba(242,139,36,0.6)); border-radius: 10px;">
+            <h1 class="brand-title">RAÍCES BURGER</h1>
+            <p class="brand-subtitle">Las mejores hamburguesas al carbón en Cúcuta</p>
+        </div>
+    </header>
+
+    <main class="menu-container">
+        <h2 class="section-title">NUESTRAS HAMBURGUESAS</h2>
+
+        <div class="products-grid" id="products-list">
+            <!-- Producto 1 -->
+            <article class="product-card">
+                <div class="product-image-container">
+                    <img src="assets/LALLANERA.jpeg" alt="La Llanera" class="product-image"
+                        onerror="this.src='https://via.placeholder.com/400x300/222/ffa500?text=La+Llanera'">
+                </div>
+                <div class="product-info">
+                    <div class="product-header">
+                        <h3 class="product-name">LA LLANERA</h3>
+                        <span class="product-price">$20.000</span>
+                    </div>
+                    <p class="product-ingredients">Pan brioche de parmesano, Blend 150g, Queso 7 cueros fundido, Chorizo
+                        llanero, Piña oro miel, Vegetales, Salsas de la casa.</p>
+                    <button class="btn-add" onclick="addToCart('La Llanera', 20000)">+ AGREGAR</button>
+                </div>
+            </article>
+
+            <!-- Producto 2 -->
+            <article class="product-card">
+                <div class="product-image-container">
+                    <img src="assets/LAREINA.jpeg" alt="La Reina" class="product-image"
+                        onerror="this.src='https://via.placeholder.com/400x300/222/ffa500?text=La+Reina'">
+                </div>
+                <div class="product-info">
+                    <div class="product-header">
+                        <h3 class="product-name">LA REINA</h3>
+                        <span class="product-price">$20.000</span>
+                    </div>
+                    <p class="product-ingredients">Pan brioche parmesano, 150g carne carbón, Queso cheddar, Maduritos en
+                        cerveza, Tocineta, Cebolla crispy, Suero con queso azul, Vegetales.</p>
+                    <button class="btn-add" onclick="addToCart('La Reina', 20000)">+ AGREGAR</button>
+                </div>
+            </article>
+
+            <!-- Producto 3 -->
+            <article class="product-card">
+                <div class="product-image-container">
+                    <img src="assets/RAIZCARIBE.jpeg" alt="Raíz Caribe" class="product-image"
+                        onerror="this.src='https://via.placeholder.com/400x300/222/ffa500?text=Raiz+Caribe'">
+                </div>
+                <div class="product-info">
+                    <div class="product-header">
+                        <h3 class="product-name">RAÍZ CARIBE</h3>
+                        <span class="product-price">$20.000</span>
+                    </div>
+                    <p class="product-ingredients">Pan brioche parmesano, 150g blend, Vegetales, Queso americano,
+                        Cebolla grille, Queso costeño frito, Tocineta, Piña asada y Tártara.</p>
+                    <button class="btn-add" onclick="addToCart('Raíz Caribe', 20000)">+ AGREGAR</button>
+                </div>
+            </article>
+
+            <!-- Producto 4 -->
+            <article class="product-card">
+                <div class="product-image-container">
+                    <img src="assets/LAGAUCHAPREMIUM.jpeg" alt="La Gaucha Premium" class="product-image"
+                        onerror="this.src='https://via.placeholder.com/400x300/222/ffa500?text=La+Gaucha'">
+                </div>
+                <div class="product-info">
+                    <div class="product-header">
+                        <h3 class="product-name">LA GAUCHA PREMIUM</h3>
+                        <span class="product-price">$21.000</span>
+                    </div>
+                    <p class="product-ingredients">Pan brioche parmesano, 150g blend, Queso cheddar, Chorizo llanero,
+                        Chimichurri tatemado, Cebolla crispy, Vegetales, Salsa chipotle.</p>
+                    <button class="btn-add" onclick="addToCart('La Gaucha Premium', 21000)">+ AGREGAR</button>
+                </div>
+            </article>
+
+            <!-- Producto 5 -->
+            <article class="product-card featured">
+                <div class="product-image-container">
+                    <img src="assets/RAIZMADRE.jpeg" alt="Raíz Madre" class="product-image"
+                        onerror="this.src='https://via.placeholder.com/400x300/222/ffa500?text=Raiz+Madre'">
+                    <span class="badge">RECOMENDADA</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-header">
+                        <h3 class="product-name">RAÍZ MADRE</h3>
+                        <span class="product-price">$25.000</span>
+                    </div>
+                    <p class="product-ingredients">150g carne carbón, Pan brioche parmesano, Cheddar, Tocineta, Pollo
+                        desmechado en tártara, Vegetales, Salsa piña y tártara bumanguesa.</p>
+                    <button class="btn-add" onclick="addToCart('Raíz Madre', 25000)">+ AGREGAR</button>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón flotante del carrito -->
+    <button class="floating-cart" id="cart-btn" onclick="openModal()">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <!-- Modal del Carrito y Pagos -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <h2 class="modal-title">Tu Pedido</h2>
+
+            <div class="cart-items" id="cart-items">
+                <!-- Se inyectan con JS -->
+                <p class="empty-msg">Tu carrito está vacío</p>
+            </div>
+
+            <div class="cart-total-section">
+                <span>Total:</span>
+                <span id="cart-total" class="total-amount">$0</span>
+            </div>
+
+            <div class="payment-info">
+                <h3>Métodos de pago aceptados</h3>
+                <p>Transferencia Nequi o Efectivo al recibir.</p>
+                <div class="qr-placeholder">
+                    <img src="assets/qr_cropped.jpg" alt="Código QR Nequi"
+                        onerror="this.src='https://via.placeholder.com/150x150?text=Tu+QR+Aqui'">
+                    <p>Envía a Nequi: 324 4652909<br><small>A nombre de: <strong>STEVEN DIAZ</strong></small></p>
+                </div>
+            </div>
+
+            <button class="btn-whatsapp" id="btn-whatsapp" onclick="sendOrder()">
+                📱 ENVIAR PEDIDO POR WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
