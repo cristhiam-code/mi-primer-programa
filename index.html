@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raíces Burger - Menú</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #D4AF37; --bg: #050505; --card: #121212; --text: #FFFFFF; }
+        body { background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; margin: 0; padding-bottom: 2rem; }
+        header { background: #000; padding: 2rem; text-align: center; border-bottom: 2px solid var(--gold); }
+        h1 { font-family: 'Oswald', sans-serif; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin: 0; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; padding: 1.5rem; }
+        .card { background: var(--card); border: 1px solid #222; border-radius: 8px; overflow: hidden; transition: 0.3s; }
+        .card:hover { border-color: var(--gold); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; background: #222; }
+        .card-body { padding: 1.2rem; }
+        .price { color: var(--gold); font-family: 'Oswald', sans-serif; font-size: 1.4rem; }
+        .btn { background: var(--gold); color: #000; border: none; padding: 0.6rem 1.2rem; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>RAÍCES BURGER</h1>
+        <p style="color: #666; font-size: 0.8rem; margin-top: 5px;">SABOR ARTESANAL AL CARBÓN</p>
+    </header>
+
+    <div class="menu-grid" id="menu">
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const sb = supabase.createClient('https://qlrdebzfxpurhzggaqzi.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFscmRlYnpmeHB1cmh6Z2dhcXppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MTc4NjEsImV4cCI6MjA5MTA5Mzg2MX0.ieVrQLa2lJlLSk-jjEh0OOnVsva-tzvSgZ2yesy8IEU');
+
+        async function cargarMenu() {
+            const { data, error } = await sb.from('productos').select('*').eq('activo', true);
+            if (data) {
+                document.getElementById('menu').innerHTML = data.map(p => `
+                    <div class="card">
+                        <img class="card-img" src="${p.imagen_url || 'assets/LOGO.jpeg'}" alt="${p.nombre}">
+                        <div class="card-body">
+                            <h3 style="margin:0">${p.nombre}</h3>
+                            <p style="color:#aaa; font-size:0.9rem; margin:10px 0">${p.descripcion || ''}</p>
+                            <div style="display:flex; justify-content:space-between; align-items:center">
+                                <span class="price">$${p.precio.toLocaleString()}</span>
+                            </div>
+                            <button class="btn">ORDENAR</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        cargarMenu();
+    </script>
+</body>
+</html>
